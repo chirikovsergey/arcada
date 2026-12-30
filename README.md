@@ -45,16 +45,24 @@ sequenceDiagram
     participant JVM as JVM
     participant Main as Main
     participant Game as Game
+    participant gameLoopThread as gameLoopThread
     JVM->>Main: main()
     activate Main
-    Main->>Game: new()
+    Main->>Game: Создаёт
     activate Game
     Game-->>Main: Ссылка на созданный объект Game
     deactivate Game
     Main->>Game: start()
     activate Game
+    Game->>gameLoopThread: Создаёт
+    gameLoopThread->>Game: Ссылка на созданный объект Thread
+    Game->>gameLoopThread: start()
+    activate gameLoopThread
+    gameLoopThread->>Game: run()
+    activate Game
     Note over Game: Игра
     JVM->>Game: stop()
+    deactivate Game
     deactivate Game
     deactivate Main
 ```
