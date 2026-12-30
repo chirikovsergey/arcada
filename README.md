@@ -20,8 +20,13 @@
 ### Диаграмма классов:
 ```mermaid
 classDiagram
-    Main "1" --o "1" Game
-    
+    Main "1" o-- "1" Game
+    class Game{
+    <<interfase>>
+    run()
+    start()
+    stop()
+}
 ```
 
 ### Sequince диаграмма:
