@@ -20,7 +20,7 @@
 ### Диаграмма классов:
 ```mermaid
 classDiagram
-    Customer "1" --> "*" Ticket
+    Customer "1" --> "*" Ticketsssssss
     Student "1" --> "1..*" Course
     Galaxy --> "many" Star : Contains
 ```
