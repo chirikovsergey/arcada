@@ -21,20 +21,23 @@
 ```mermaid
 classDiagram
     Main "1" *-- "1" Game
+    Game *-- Frame
     Game *-- Canvas
-    Game *-- Input
-    Game *-- YouSheep
+    Frame o-- Canvas
+    Game *-- InputHandler
+    Game *-- Ship
     class Main{
-    +Game
     }
     class Game{
     -gameLoopThread
     -running
-    canvas
-    input
+    -height
+    -width
     +run()
     +start()
     +stop()
+    -update()
+    -render()
     }
 
 ```
@@ -45,7 +48,7 @@ sequenceDiagram
     participant JVM as JVM
     participant Main as Main
     participant Game as Game
-    participant gameLoopThread as gameLoopThread
+    participant Thread as Thread
     JVM->>Main: main()
     activate Main
     Main->>Game: Создаёт
@@ -54,13 +57,15 @@ sequenceDiagram
     deactivate Game
     Main->>Game: start()
     activate Game
-    Game->>gameLoopThread: Создаёт
-    gameLoopThread->>Game: Ссылка на созданный объект Thread
-    Game->>gameLoopThread: start()
+    Game->>Thread: Создаёт
+    Thread->>Game: Ссылка на созданный объект Thread
+    Game->>Thread: start()
     deactivate Game
-    activate gameLoopThread
-    gameLoopThread->>Game: run()
+    activate Thread
+    Thread->>Game: run()
     activate Game
+    Game->>Game: update()
+    Game->>Game: render()
     Note over Game: Игра
     JVM->>Game: stop()
     deactivate Game

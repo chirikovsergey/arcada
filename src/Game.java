@@ -1,5 +1,5 @@
 //import javax.swing.*;
-//import java.awt.*;
+import java.awt.*;
 //import java.awt.image.BufferStrategy;
 
 public class Game implements Runnable {
@@ -10,20 +10,51 @@ public class Game implements Runnable {
     //Признак работы потока
     private volatile boolean running = true;
 
+    //Размеры игорового поля
+    private int width = 600;
+    private int height = 600;
+
+
+
     public void run() {
-/*
+        //Находим сколько длится в наносекундах один игровой тик
+        final double nsPerTick = 1_000_000_000.0 / 60.0;
+        //Запоминаем момент старта в наносекундах
+        long lastTime = System.nanoTime();
+        //Cколько накопилось «тиков» логики, которые ещё не обработаны
+        double delta = 0;
+        //Запускаем цик обработки тиков
         while (running) {
-            update();
+            //Запоминаем текущее время в наносекундах
+            long now = System.nanoTime();
+            //Получаем число тиков
+            delta = delta + (now - lastTime) / nsPerTick;
+            //Выставляем момент старта на текущее время
+            lastTime = now;
+            //Обрабатываем каждый тик
+            while (delta >= 1) {
+                //Обноваляем параметры игровых объектов
+                update();
+                //Уменьшаем число необработанных тиков
+                delta = delta - 1;
+            }
+            //Перерисовываем канву
             render();
+            //Пауза 1 мс
+            Thread.sleep(1);
         }
-*/
     }
 
     public void start() {
-/*
-        canvas = new GameCanvas(WIDTH, HEIGHT);
+        Frame frame = new Frame();
+        GameCanvas gameCanvas = new GameCanvas();
+        gameCanvas.setSize(width, height);
+        frame.add(gameCanvas);
+        frame.pack();
+        frame.setVisible(true);
+/*        
         input = new InputHandler();
-        canvas.addKeyListener(input);
+        gameCanvas.addKeyListener(input);
 
         player = new Player(WIDTH / 2.0 - 20, HEIGHT - 60);
 
@@ -43,5 +74,14 @@ public class Game implements Runnable {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-    }    
+    }
+
+    
+    private void update() {
+
+    }
+
+    private void render() {
+
+    }
 }
