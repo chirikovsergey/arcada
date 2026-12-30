@@ -3,14 +3,31 @@
 # Репозиторий: https://github.com/chirikovsergey/arcada
 
 ## Структура проекта:
-/src
-├── Main.java          — точка входа, запускает Game
-├── Game.java          — игровой цикл (Runnable), вся логика, коллекции объектов
-├── GameCanvas.java    — Canvas + BufferStrategy, только рендер
-├── InputHandler.java  — KeyAdapter, хранит состояние клавиш (polling)
+
+### Файлы:
+/src<br />
+├── Main.java          — точка входа, запускает Game<br />
+├── Game.java          — игровой цикл (Runnable), вся логика, коллекции объектов<br />
+├── GameCanvas.java    — Canvas + BufferStrategy, только рендер<br />
+├── InputHandler.java  — KeyAdapter, хранит состояние клавиш (polling)<br />
 │
-├── Entity.java        — абстрактный базовый класс: x, y, w, h, update(), render()
-├── Player.java        — корабль игрока (управление, стрельба)
-├── Bullet.java        — пуля (летит вверх)
-├── Enemy.java         — враг (летит вниз)
-└── Star.java          — декоративный фон (не Entity, просто рисуется)
+├── Entity.java        — абстрактный базовый класс: x, y, w, h, update(), render()<br />
+├── Player.java        — корабль игрока (управление, стрельба)<br />
+├── Bullet.java        — пуля (летит вверх)<br />
+├── Enemy.java         — враг (летит вниз)<br />
+└── Star.java          — декоративный фон (не Entity, просто рисуется)<br />
+
+### Диаграмма классов:
+classDiagram
+    Customer "1" --> "*" Ticket
+    Student "1" --> "1..*" Course
+    Galaxy --> "many" Star : Contains
+
+### Sequince диаграмма:
+sequenceDiagram
+    participant V as Ваня
+    participant P as Петя
+    V-)P: Привет, Петя
+    activate P
+    P->>V: Привет, Ваня
+    deactivate P
