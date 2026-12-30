@@ -63,10 +63,14 @@ sequenceDiagram
     deactivate Game
     activate Thread
     Thread->>Game: run()
-    activate Game
-    Game->>Game: update()
-    Game->>Game: render()
     Note over Game: Игра
+    activate Game
+    loop Пока running==true
+        loop Для каждого тика
+            Game->>Game: update()
+        end
+        Game->>Game: render()
+    end
     JVM->>Game: stop()
     deactivate Game
     deactivate Main
