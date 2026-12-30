@@ -23,12 +23,17 @@ classDiagram
     Main "1" o-- "1" Game
     Game *-- Canvas
     Game *-- Input
+    class Main{
+    Game
+    }
     class Game{
-    <<interfase>>
+    canvas
+    input
     run()
     start()
     stop()
-}
+    }
+
 ```
 
 ### Sequince диаграмма:
