@@ -45,6 +45,8 @@ sequenceDiagram
     participant JVM as JVM
     participant Main as Main
     participant Game as Game
+    JVM->>Main: main()
+    activate Main
     Main->>Game: new()
     activate Game
     Game-->>Main: Ссылка на созданный объект Game
@@ -54,4 +56,5 @@ sequenceDiagram
     Note over Game: Игра
     JVM->>Game: stop()
     deactivate Game
+    deactivate Main
 ```
