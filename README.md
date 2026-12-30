@@ -57,12 +57,12 @@ sequenceDiagram
     Game->>gameLoopThread: Создаёт
     gameLoopThread->>Game: Ссылка на созданный объект Thread
     Game->>gameLoopThread: start()
+    deactivate Game
     activate gameLoopThread
     gameLoopThread->>Game: run()
     activate Game
     Note over Game: Игра
     JVM->>Game: stop()
-    deactivate Game
     deactivate Game
     deactivate Main
 ```
