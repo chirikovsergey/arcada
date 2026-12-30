@@ -10,7 +10,7 @@
 ├── Game.java          — игровой цикл (Runnable), вся логика, коллекции объектов<br />
 ├── GameCanvas.java    — Canvas + BufferStrategy, только рендер<br />
 ├── InputHandler.java  — KeyAdapter, хранит состояние клавиш (polling)<br />
-│
+│<br />
 ├── Entity.java        — абстрактный базовый класс: x, y, w, h, update(), render()<br />
 ├── Player.java        — корабль игрока (управление, стрельба)<br />
 ├── Bullet.java        — пуля (летит вверх)<br />
@@ -18,12 +18,14 @@
 └── Star.java          — декоративный фон (не Entity, просто рисуется)<br />
 
 ### Диаграмма классов:
+```mermaid
 classDiagram
     Customer "1" --> "*" Ticket
     Student "1" --> "1..*" Course
     Galaxy --> "many" Star : Contains
 
 ### Sequince диаграмма:
+```mermaid
 sequenceDiagram
     participant V as Ваня
     participant P as Петя
