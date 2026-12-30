@@ -5,7 +5,8 @@
 public class Game implements Runnable {
     
     //Ссылка на поток GameLoop
-    private Thread loopThread;
+    private Thread gameLoopThread;
+
     //Признак работы потока
     private volatile boolean running = true;
 
@@ -31,14 +32,14 @@ public class Game implements Runnable {
         }
 */
         // Запускаем поток GameLoop
-        loopThread = new Thread(this, "GameLoop");
-        loopThread.start();
+        gameLoopThread = new Thread(this, "GameLoop");
+        gameLoopThread.start();
     }
     
     public void stop() {
         running = false;
         try {
-            loopThread.join();
+            gameLoopThread.join();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }

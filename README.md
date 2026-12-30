@@ -28,6 +28,8 @@ classDiagram
     +Game
     }
     class Game{
+    -gameLoopThread
+    -running
     canvas
     input
     +run()
@@ -40,10 +42,16 @@ classDiagram
 ### Sequince диаграмма:
 ```mermaid
 sequenceDiagram
-    participant V as Ваня
-    participant P as Петя
-    V-)P: Привет, Петя
-    activate P
-    P->>V: Привет, Ваня
-    deactivate P
+    participant JVM as JVM
+    participant Main as Main
+    participant Game as Game
+    Main->>Game: new()
+    activate Game
+    Game-->>Main: Ссылка на созданный объект Game
+    deactivate Game
+    Main->>Game: start()
+    activate Game
+    Note over Game: Игра
+    JVM->>Game: stop()
+    deactivate Game
 ```
