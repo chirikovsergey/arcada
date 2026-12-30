@@ -1,6 +1,4 @@
-import javax.swing.*;
-import java.awt.*;
-import java.awt.image.BufferStrategy;
+//import Game;
 
 public class Main {
     public static void main(String[] args) {
