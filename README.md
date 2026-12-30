@@ -21,6 +21,8 @@
 ```mermaid
 classDiagram
     Main "1" o-- "1" Game
+    Game *-- Canvas
+    Game *-- Input
     class Game{
     <<interfase>>
     run()
