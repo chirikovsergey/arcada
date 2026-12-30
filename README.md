@@ -21,6 +21,7 @@
 ```mermaid
 classDiagram
     Main "1" --o "1" Game
+    
 ```
 
 ### Sequince диаграмма:
