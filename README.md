@@ -23,15 +23,16 @@ classDiagram
     Main "1" *-- "1" Game
     Game *-- Canvas
     Game *-- Input
+    Game *-- YouSheep
     class Main{
-    Game
+    +Game
     }
     class Game{
     canvas
     input
-    run()
-    start()
-    stop()
+    +run()
+    +start()
+    +stop()
     }
 
 ```
