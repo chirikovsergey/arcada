@@ -21,11 +21,14 @@
 ```mermaid
 classDiagram
     Main "1" *-- "1" Game
-    Game *-- Frame
-    Game *-- Canvas
-    Frame o-- Canvas
-    Game *-- InputHandler
-    Game *-- Ship
+    Game "1" *-- "1" Frame
+    Game "1" *-- "1" Canvas
+    Frame "1" o-- "1" Canvas
+    Game "1" *-- "1" InputHandler
+    Game "1" *-- "1" Ship
+    Game "1" *-- "0..*" Enemy
+    Game "1" *-- "0..*" Star
+    Game "1" *-- "0..*" Bullet
     class Main{
     }
     class Game{
