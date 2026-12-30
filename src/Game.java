@@ -41,7 +41,7 @@ public class Game implements Runnable {
             //Перерисовываем канву
             render();
             //Пауза 1 мс
-            Thread.sleep(1);
+            gameLoopThread.sleep(1);
         }
     }
 
