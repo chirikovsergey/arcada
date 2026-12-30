@@ -23,6 +23,7 @@ classDiagram
     Customer "1" --> "*" Ticket
     Student "1" --> "1..*" Course
     Galaxy --> "many" Star : Contains
+```
 
 ### Sequince диаграмма:
 ```mermaid
@@ -33,3 +34,4 @@ sequenceDiagram
     activate P
     P->>V: Привет, Ваня
     deactivate P
+```
