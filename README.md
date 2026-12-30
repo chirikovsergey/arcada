@@ -20,7 +20,7 @@
 ### Диаграмма классов:
 ```mermaid
 classDiagram
-    Main "1" --> "1" Game
+    Main "1" o-- "1" Game
 ```
 
 ### Sequince диаграмма:
